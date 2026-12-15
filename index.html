@@ -151,6 +151,26 @@
 
   footer { padding: 32px 0 48px; font-size: 14px; color: var(--ink-soft); }
 
+  /* Claude Pet: 오른쪽 아래 구석에 사는 펫 (iframe으로 격리) */
+  .pet-frame {
+    position: fixed; right: 4px; bottom: 0;
+    width: 220px; height: 250px;
+    border: 0; background: transparent;
+    z-index: 20;
+  }
+  .pet-call {
+    position: fixed; right: 16px; bottom: 16px;
+    background: var(--paper); color: var(--ink);
+    border: 1.5px solid var(--ink); border-radius: 999px;
+    padding: 6px 14px; font: inherit; font-size: 14px;
+    cursor: pointer; z-index: 20;
+  }
+  .pet-call[hidden], .pet-frame[hidden] { display: none; }
+  @media (max-width: 520px) {
+    .pet-frame { transform: scale(.62); transform-origin: bottom right; }
+    footer { padding-bottom: 170px; }
+  }
+
   .toast {
     position: fixed; left: 50%; bottom: 28px;
     transform: translate(-50%, 12px);
@@ -239,6 +259,8 @@
     <footer>© <span id="year">2026</span> 김태성</footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <iframe class="pet-frame" id="pet-frame" src="/pet/" title="Claude Pet" loading="lazy" allowtransparency="true"></iframe>
+  <button type="button" class="pet-call" id="pet-call" hidden>펫 부르기</button>
 
 <script>
   // 서비스 목록: 여기만 고치면 지도와 목록이 같이 바뀝니다.
@@ -269,7 +291,7 @@
     {
       id: "pet",
       name: "Claude Pet",
-      desc: "AI 코딩 도구가 일하는 상태에 따라 반응하는 데스크톱 펫. 제 작업 화면 한쪽에 살고 있어요.",
+      desc: "AI 코딩 도구가 일하는 상태에 따라 반응하는 데스크톱 펫. 이 페이지 오른쪽 아래에도 살고 있어요. 눌러 보거나, 오른쪽 클릭으로 캐릭터를 바꿔 보세요.",
       status: "personal",
       pin: { x: 28, y: 78 }
     }
@@ -363,6 +385,42 @@
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  // ---------- Claude Pet ----------
+  const petFrame = document.getElementById("pet-frame");
+  const petCall = document.getElementById("pet-call");
+  function petSay(state, message, reaction) {
+    if (!petFrame.contentWindow || petFrame.hidden) return;
+    petFrame.contentWindow.postMessage({ target: "claude-pet", type: "state", state, message: message || "", reaction: reaction || "" }, "*");
+  }
+  const PET_LINES = {
+    lucky: ["운영 중", "운빨연구소는 지금 운영 중이에요!"],
+    camp: ["working", "캠핑장 지도 만드는 중"],
+    game: ["working", "콤보 전투 다듬는 중"],
+    pet: ["done", "저예요! 오른쪽 아래 저 맞아요", "cheer"]
+  };
+  let petIdleTimer;
+  [...legend.children].forEach(li => {
+    li.addEventListener("mouseenter", () => {
+      clearTimeout(petIdleTimer);
+      const line = PET_LINES[li.dataset.id];
+      if (!line) return;
+      if (line[0] === "운영 중") petSay("done", line[1]);
+      else petSay(line[0], line[1], line[2]);
+    });
+    li.addEventListener("mouseleave", () => {
+      clearTimeout(petIdleTimer);
+      petIdleTimer = setTimeout(() => petSay("idle", ""), 600);
+    });
+  });
+  window.addEventListener("message", e => {
+    if (e.source !== petFrame.contentWindow || !e.data || e.data.source !== "claude-pet") return;
+    if (e.data.type === "hide") { petFrame.hidden = true; petCall.hidden = false; }
+  });
+  petCall.addEventListener("click", () => {
+    petFrame.hidden = false; petCall.hidden = true;
+    setTimeout(() => petSay("idle", "다시 왔어요!"), 100);
+  });
+
   // 메일 링크: 누르면 주소를 복사하고 알려줌 (메일 앱이 있으면 그대로 열림)
   const toast = document.getElementById("toast");
   let toastTimer;
@@ -377,7 +435,10 @@
       const addr = a.getAttribute("href").replace("mailto:", "");
       if (navigator.clipboard) {
         navigator.clipboard.writeText(addr)
-          .then(() => showToast(addr + " 주소를 복사했어요"))
+          .then(() => {
+            showToast(addr + " 주소를 복사했어요");
+            petSay("done", "메일 주소 복사 완료!", "confetti");
+          })
           .catch(() => {});
       }
     });
