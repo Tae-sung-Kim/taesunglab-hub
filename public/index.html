@@ -135,6 +135,7 @@
   .legend .status { display: block; color: var(--ink-soft); }
   .legend li.is-on h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
+  .older { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--contour); font-size: 15px; color: var(--ink-soft); }
   .key { display: flex; gap: 22px; margin: -12px 0 8px; font-size: 14px; color: var(--ink-soft); }
   .key span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
   .key .k-live::before { background: var(--live); }
@@ -151,6 +152,16 @@
   /* 연락 */
   .contact p { margin: 0 0 8px; }
   .contact .mail { font-family: var(--serif); font-size: clamp(26px, 4.4vw, 40px); font-weight: 700; letter-spacing: -0.02em; }
+
+
+  /* 걸어온 길 */
+  .career { list-style: none; margin: 0; padding: 0; }
+  .career li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--contour); }
+  .career li:last-child { border-bottom: 0; }
+  .career .when { color: var(--ink-soft); font-size: 15px; padding-top: 2px; font-variant-numeric: tabular-nums; }
+  .career strong { font-weight: 600; }
+  .career p { margin: 4px 0 0; color: var(--ink-soft); max-width: 42em; }
+  @media (max-width: 520px) { .career li { grid-template-columns: 1fr; } }
 
   footer { padding: 32px 0 48px; font-size: 14px; color: var(--ink-soft); }
 
@@ -169,6 +180,9 @@
     cursor: pointer; z-index: 20;
   }
   .pet-call[hidden], .pet-frame[hidden] { display: none; }
+  @media (max-width: 1500px) and (min-width: 521px) {
+    .pet-frame { transform: scale(.75); transform-origin: bottom right; }
+  }
   @media (max-width: 520px) {
     .pet-frame { transform: scale(.62); transform-origin: bottom right; }
     footer { padding-bottom: 170px; }
@@ -221,7 +235,7 @@
       <div>
         <h1>김태성</h1>
         <p>퇴근 후에 작은 서비스를 만들고, 직접 운영합니다.</p>
-        <p class="small">12년차 프론트엔드 개발자예요. 회사에서는 React와 TypeScript로 업무 화면을 만들고, 이곳에는 제가 쓰고 싶어서 만든 것들을 모아 둡니다.</p>
+        <p class="small">12년차 프론트엔드 개발자예요. 회사에서는 React와 TypeScript로 업무 화면을 만들고, 이곳에는 제가 쓰고 싶어서 만든 것들을 모아 둡니다. 요즘은 Claude Code에 규칙과 자동 검증을 갖춘 하네스를 붙여서 개발하고 있어요.</p>
       </div>
       <div class="map" id="map" aria-hidden="true">
         <svg id="contours" viewBox="0 0 600 500" preserveAspectRatio="none"></svg>
@@ -232,6 +246,7 @@
       <h2 id="works-title">만든 것들</h2>
       <div class="key"><span class="k-live">운영 중</span><span class="k-wip">만드는 중</span><span class="k-plan">준비 중</span></div>
       <ul class="legend" id="legend"></ul>
+      <p class="older">예전에 만든 것: <a href="https://look-for-book.netlify.app">Look-For-Books</a> — 카카오 책 검색 API로 만든 도서 검색 사이트</p>
     </section>
 
     <section aria-labelledby="about-title">
@@ -239,18 +254,32 @@
       <div class="about">
         <div>
           <p>2013년에 첫 회사에 들어가 웹 화면을 만들기 시작했고, 2020년부터는 React와 TypeScript로 일하고 있습니다. 지금은 대형 자동차 판매 시스템의 영업 현장 화면을 만들고 있어요.</p>
-          <p>공통 컴포넌트를 다듬고 화면을 빠르게 만드는 일을 좋아합니다. 요즘은 AI 코딩 도구를 개발 과정에 적극적으로 쓰면서, 혼자서도 서비스를 끝까지 내보내는 방법을 실험하고 있어요.</p>
+          <p>새 프로젝트에서는 초기 환경 구성과 구조 설계, 개발 규칙을 정하는 일을 맡아 왔고, 이미 돌아가는 시스템에서는 기존 구조와 규칙을 빠르게 익혀 기능을 더하는 쪽이 강점입니다.</p>
+          <p>공통 컴포넌트를 다듬고 느린 화면의 원인을 찾아 고치는 일을 좋아합니다. 요즘은 AI 코딩 도구를 규칙과 검증 안에서 쓰는 방법으로, 혼자서도 서비스를 끝까지 내보내는 실험을 하고 있어요.</p>
         </div>
         <dl class="facts">
           <dt>주력</dt><dd>React, TypeScript (2020년부터)</dd>
+          <dt>상태·폼</dt><dd>TanStack Query, Zustand, React Hook Form, Zod</dd>
           <dt>관심</dt><dd>공통 컴포넌트, 성능 개선</dd>
-          <dt>경험</dt><dd>지도 화면 개발(OpenLayers, 이전 회사)</dd>
+          <dt>지도</dt><dd>OpenLayers로 실시간 이동 경로와 위치 히트맵 시각화</dd>
           <dt>AI와 만드는 것</dt><dd>게임(Godot)</dd>
-          <dt>준비 중</dt><dd>지도 서비스(OpenLayers, 공공데이터)</dd>
-          <dt>도구</dt><dd>Claude Code, Vercel</dd>
+          <dt>준비 중</dt><dd>모닥핀 (OpenLayers, 공공데이터)</dd>
+          <dt>AI 개발</dt><dd>Claude Code 하네스 (CLAUDE.md, 서브에이전트, hooks, 자동 검증)</dd>
           <dt>경력</dt><dd>12년차</dd>
         </dl>
       </div>
+    </section>
+
+    <section aria-labelledby="career-title">
+      <h2 id="career-title">걸어온 길</h2>
+      <ol class="career">
+        <li><span class="when">2026 —</span><div><strong>자동차 판매 엔터프라이즈 시스템</strong><p>대규모 프로젝트에 합류해 신규 화면 개발과 유지보수. TanStack Query·Router, React Hook Form, Zod.</p></div></li>
+        <li><span class="when">2025—26</span><div><strong>경매 어드민 웹 · 프론트엔드 파트 리드</strong><p>프론트엔드를 혼자 맡아 새로 구축. 도메인별 모듈 구조, 서버·클라이언트 상태 분리, 개발 규칙과 코드 리뷰.</p></div></li>
+        <li><span class="when">2025</span><div><strong>지도 기반 관제·위치 서비스 · 프론트엔드 파트 리드</strong><p>여러 신규 프로젝트의 초기 환경과 구조 설계. OpenLayers로 순찰 차량 실시간 경로와 웨어러블 위치 히트맵 시각화.</p></div></li>
+        <li><span class="when">2022—25</span><div><strong>강사용 교재 저작 플랫폼</strong><p>교재·문제지 저작, 미리보기, 편집 기능 개발과 운영. 반복 UI를 공통 컴포넌트로 정리하고 렌더링 성능 개선.</p></div></li>
+        <li><span class="when">2020—22</span><div><strong>통계 리포트 · 사내 시스템</strong><p>신규 통계 리포트 프로젝트에 React와 TypeScript 도입.</p></div></li>
+        <li><span class="when">2013—20</span><div><strong>보험·렌터카 통합 시스템 등</strong><p>UI 개발 리드. 렌더링 문제의 원인을 찾아 화면 로딩을 10초대에서 2~3초대로 줄이고, 동료 개발자 대상 가이드와 교육 진행.</p></div></li>
+      </ol>
     </section>
 
     <section class="contact" aria-labelledby="contact-title">
@@ -272,7 +301,7 @@
     {
       id: "lucky",
       name: "운빨연구소",
-      desc: "오늘의 운세, 메뉴 고르기, 타로, 로또 번호 뽑기를 한곳에 모은 웹 도구.",
+      desc: "로또 번호 생성과 통계, 운세, 타로, 꿈 해몽, 메뉴 룰렛을 모은 웹 서비스. 기획부터 배포, 광고 연동까지 혼자 운영하고 있고, 지금은 Claude Code 하네스로 처음부터 다시 만들고 있어요.",
       status: "live",
       url: "https://pickle.taesunglab.com",
       host: "pickle.taesunglab.com",
@@ -280,8 +309,8 @@
     },
     {
       id: "camp",
-      name: "캠핑장 지도 (가제)",
-      desc: "전국 캠핑장을 지도에서 전기 사용, 반려견 동반, 겨울 운영 같은 조건으로 찾는 서비스. OpenLayers와 공공데이터로 만들 계획이고, 지금은 설계를 정리하고 있어요.",
+      name: "모닥핀",
+      desc: "조건에 딱 맞는 캠핑장을 지도에서 찾는 서비스. 전기 사용, 반려견 동반, 겨울 운영 같은 조건으로 전국 캠핑장을 거를 수 있게 만들 계획이에요. 지금은 OpenLayers와 공공데이터로 설계를 정리하고 있어요.",
       status: "plan",
       pin: { x: 66, y: 30 }
     },
@@ -398,7 +427,7 @@
   }
   const PET_LINES = {
     lucky: ["운영 중", "운빨연구소는 지금 운영 중이에요!"],
-    camp: ["thinking", "캠핑장 지도 구상 중"],
+    camp: ["thinking", "모닥핀 구상 중"],
     game: ["working", "콤보 전투 다듬는 중"],
     pet: ["done", "저예요! 오른쪽 아래 저 맞아요", "cheer"]
   };
