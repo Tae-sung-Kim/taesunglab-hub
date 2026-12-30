@@ -214,7 +214,8 @@ body {
   transition: opacity 0.15s;
   z-index: 5;
 }
-#stage:hover #hide-btn {
+#stage:hover #hide-btn,
+#hide-btn:focus-visible {
   opacity: 1;
 }
 #stage.dragging #hide-btn {

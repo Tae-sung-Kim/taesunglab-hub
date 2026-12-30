@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>Claude Pet</title>
+<title>big-star-pet</title>
+<!-- pet.js, pet.css: github.com/Tae-sung-Kim/big-star-pet 의 src/renderer/pet 을 웹용으로 묶은 파일. 그 저장소에 웹 빌드 명령은 없음.
+     다시 복사하면 여기서 고친 두 곳도 다시 적용: pet.js 의 wheel 리스너 삭제(페이지 스크롤을 막음), pet.css 의 #hide-btn:focus-visible -->
 <link rel="stylesheet" href="./pet.css">
 </head>
 <body>
@@ -12,11 +14,11 @@
       <div id="bubble" class="hidden">
         <span id="bubble-text"></span><span class="dots"><i>.</i><i>.</i><i>.</i></span>
       </div>
-      <button type="button" id="hide-btn" title="숨기기">–</button>
+      <button type="button" id="hide-btn" title="숨기기" aria-label="펫 숨기기">–</button>
       <div id="pet">
         <div id="alert"></div>
         <!-- Skins and the shared face are injected into #squash from skins/*.svg (main.ts). -->
-        <svg id="momo" viewBox="0 0 160 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Claude Pet">
+        <svg id="momo" viewBox="0 0 160 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="big-star-pet">
           <ellipse class="shadow" cx="80" cy="166" rx="42" ry="6" />
           <g class="jump"><g class="squash" id="squash"></g></g>
 
